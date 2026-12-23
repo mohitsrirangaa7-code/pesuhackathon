@@ -1,4 +1,4 @@
-student_id,name,department,year,contact
+ID,Name,Department,Year,Contact
 S101,Aarav Sharma,CSE,2,9876543210
 S102,Diya Nair,CSE,2,9876543211
 S103,Rohan Verma,ECE,3,9876543212
