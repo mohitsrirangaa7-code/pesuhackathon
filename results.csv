@@ -1,4 +1,4 @@
-student_id,subject,marks
+ID,Subject,Marks
 S101,Maths,92.0
 S101,Python,95.0
 S101,Physics,88.0
