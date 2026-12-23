@@ -1,7 +1,7 @@
 =======================================================
           SMARTCAMPUS SUMMARY REPORT
 =======================================================
-Generated On            : 2026-12-23 13:31:05
+Generated On            : 2026-12-23 
 Total Students          : 6
 Average Attendance      : 70.83%
 Class Average (Marks)   : 68.44
