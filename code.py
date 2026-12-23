@@ -1,6 +1,3 @@
-# SmartCampus - Student Attendance & Academic Performance Management System
-# code3.py: Fixes file path resolution so stored CSV/JSON data is always loaded!
-
 import csv
 import json
 import os
@@ -13,9 +10,8 @@ RESULTS_FILE = os.path.join(BASE_DIR, "results.csv")
 REPORT_FILE = os.path.join(BASE_DIR, "smartcampus_report.txt")
 
 
-# ===========================================================================
-# PART D: DATA LOADING & SAVING
-# ===========================================================================
+
+# PART D
 
 def load_students():
     students = {}
@@ -102,9 +98,7 @@ def save_all(students, attendance, results):
     save_results(results)
 
 
-# ===========================================================================
-# HELPER FUNCTIONS
-# ===========================================================================
+
 
 def get_attendance_percentage(sid, attendance):
     records = attendance.get(sid, {})
@@ -130,10 +124,7 @@ def get_student_average(sid, results):
         return None
     return total / count
 
-
-# ===========================================================================
-# PART A: STUDENT MANAGEMENT
-# ===========================================================================
+# PART A
 
 def add_student(students):
     print("\n--- Add New Student ---")
@@ -238,9 +229,9 @@ def department_wise_students(students):
             print(" ", s["id"], "-", s["name"], "(Year", s["year"] + ")")
 
 
-# ===========================================================================
-# PART B: ATTENDANCE MANAGEMENT
-# ===========================================================================
+
+# PART B
+
 
 def record_attendance(students, attendance):
     print("\n--- Record Daily Attendance ---")
@@ -315,9 +306,9 @@ def attendance_history(students, attendance):
         print(" ", date, ":", records[date])
 
 
-# ===========================================================================
-# PART C: ACADEMIC ANALYTICS & EXAM RESULTS
-# ===========================================================================
+
+# PART C
+
 
 def record_marks(students, results):
     print("\n--- Record Exam Marks ---")
