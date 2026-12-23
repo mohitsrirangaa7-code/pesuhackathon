@@ -87,9 +87,7 @@ def save_all(students, attendance, results):
     save_results(results)
 
 
-# ===========================================================================
-# HELPER FUNCTIONS
-# ===========================================================================
+''''helper functions''''
 
 def get_attendance_percentage(sid, attendance):
     records = attendance.get(sid, [])
@@ -116,9 +114,7 @@ def get_student_average(sid, results):
     return total / count
 
 
-# ===========================================================================
-# PART A: STUDENT MANAGEMENT
-# ===========================================================================
+''''a. student management''''
 
 def add_student(students):
     print("\n--- Add New Student ---")
@@ -223,9 +219,7 @@ def department_wise_students(students):
             print(" ", s["id"], "-", s["name"], "(Year", s["year"] + ")")
 
 
-# ===========================================================================
-# PART B: ATTENDANCE MANAGEMENT
-# ===========================================================================
+''''b. attendance management''''
 
 def record_attendance(students, attendance):
     print("\n--- Record Daily Attendance ---")
@@ -305,9 +299,7 @@ def attendance_history(students, attendance):
         print(" ", r["date"], ":", r["status"])
 
 
-# ===========================================================================
-# PART C: ACADEMIC ANALYTICS & EXAM RESULTS
-# ===========================================================================
+''''c. Academic analytics and Exam results''''
 
 def record_marks(students, results):
     print("\n--- Record Exam Marks ---")
@@ -471,9 +463,7 @@ def generate_text_report(students, attendance, results):
     print(f"Report saved to {REPORT_FILE}")
 
 
-# ===========================================================================
-# MAIN MENU
-# ===========================================================================
+''''main menu''''
 
 def main():
     students = load_students()
