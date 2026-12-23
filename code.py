@@ -1,11 +1,22 @@
+# SmartCampus - Student Attendance & Academic Performance Management System
+# code3.py: Fixes file path resolution so stored CSV/JSON data is always loaded!
+
 import csv
 import json
+import os
 
-STUDENTS_FILE = "students.csv"
-ATTENDANCE_FILE = "attendance.json"
-RESULTS_FILE = "results.csv"
-REPORT_FILE = "smartcampus_report.txt"
-#Part-D
+# Always look for data files in the SAME folder as this script
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STUDENTS_FILE = os.path.join(BASE_DIR, "students.csv")
+ATTENDANCE_FILE = os.path.join(BASE_DIR, "attendance.json")
+RESULTS_FILE = os.path.join(BASE_DIR, "results.csv")
+REPORT_FILE = os.path.join(BASE_DIR, "smartcampus_report.txt")
+
+
+# ===========================================================================
+# PART D: DATA LOADING & SAVING
+# ===========================================================================
+
 def load_students():
     students = {}
     try:
@@ -14,17 +25,17 @@ def load_students():
         next(reader, None)  # skip header
         for row in reader:
             if len(row) == 5:
-                sid = row[0]
+                sid = row[0].strip()
                 students[sid] = {
                     "id": sid,
-                    "name": row[1],
-                    "department": row[2],
-                    "year": row[3],
-                    "contact": row[4],
+                    "name": row[1].strip(),
+                    "department": row[2].strip(),
+                    "year": row[3].strip(),
+                    "contact": row[4].strip(),
                 }
         file.close()
     except FileNotFoundError:
-        pass
+        print("Warning: students.csv not found at", STUDENTS_FILE)
     return students
 
 
@@ -43,7 +54,11 @@ def load_attendance():
         data = json.load(file)
         file.close()
         return data
-    except (FileNotFoundError, json.JSONDecodeError):
+    except FileNotFoundError:
+        print("Warning: attendance.json not found at", ATTENDANCE_FILE)
+        return {}
+    except json.JSONDecodeError:
+        print("Warning: attendance.json has invalid JSON format.")
         return {}
 
 
@@ -62,13 +77,13 @@ def load_results():
         for row in reader:
             if len(row) == 3:
                 results.append({
-                    "id": row[0],
-                    "subject": row[1],
-                    "marks": float(row[2]),
+                    "id": row[0].strip(),
+                    "subject": row[1].strip(),
+                    "marks": float(row[2].strip()),
                 })
         file.close()
     except FileNotFoundError:
-        pass
+        print("Warning: results.csv not found at", RESULTS_FILE)
     return results
 
 
@@ -87,16 +102,18 @@ def save_all(students, attendance, results):
     save_results(results)
 
 
-''''helper functions''''
+# ===========================================================================
+# HELPER FUNCTIONS
+# ===========================================================================
 
 def get_attendance_percentage(sid, attendance):
-    records = attendance.get(sid, [])
+    records = attendance.get(sid, {})
     total = len(records)
     if total == 0:
         return 0, 0, 0.0
     present = 0
-    for r in records:
-        if r["status"] == "Present":
+    for status in records.values():
+        if status == "Present":
             present = present + 1
     pct = (present / total) * 100
     return present, total, pct
@@ -114,7 +131,9 @@ def get_student_average(sid, results):
     return total / count
 
 
-''''a. student management''''
+# ===========================================================================
+# PART A: STUDENT MANAGEMENT
+# ===========================================================================
 
 def add_student(students):
     print("\n--- Add New Student ---")
@@ -219,7 +238,9 @@ def department_wise_students(students):
             print(" ", s["id"], "-", s["name"], "(Year", s["year"] + ")")
 
 
-''''b. attendance management''''
+# ===========================================================================
+# PART B: ATTENDANCE MANAGEMENT
+# ===========================================================================
 
 def record_attendance(students, attendance):
     print("\n--- Record Daily Attendance ---")
@@ -241,13 +262,8 @@ def record_attendance(students, attendance):
 
     for tid in target_ids:
         if tid not in attendance:
-            attendance[tid] = []
-        already_marked = False
-        for r in attendance[tid]:
-            if r["date"] == date:
-                already_marked = True
-                break
-        if already_marked:
+            attendance[tid] = {}
+        if date in attendance[tid]:
             print("Already marked for", students[tid]["name"], "on", date)
             continue
 
@@ -260,7 +276,7 @@ def record_attendance(students, attendance):
             print("Invalid input, skipping.")
             continue
 
-        attendance[tid].append({"date": date, "status": status})
+        attendance[tid][date] = status
         print("Marked", status, "for", students[tid]["name"])
 
     save_attendance(attendance)
@@ -291,15 +307,17 @@ def attendance_history(students, attendance):
     if sid not in students:
         print("Student ID not found.")
         return
-    records = attendance.get(sid, [])
+    records = attendance.get(sid, {})
     if len(records) == 0:
         print("No attendance records.")
         return
-    for r in records:
-        print(" ", r["date"], ":", r["status"])
+    for date in sorted(records):
+        print(" ", date, ":", records[date])
 
 
-''''c. Academic analytics and Exam results''''
+# ===========================================================================
+# PART C: ACADEMIC ANALYTICS & EXAM RESULTS
+# ===========================================================================
 
 def record_marks(students, results):
     print("\n--- Record Exam Marks ---")
@@ -463,7 +481,9 @@ def generate_text_report(students, attendance, results):
     print(f"Report saved to {REPORT_FILE}")
 
 
-''''main menu''''
+# ===========================================================================
+# MAIN MENU
+# ===========================================================================
 
 def main():
     students = load_students()
