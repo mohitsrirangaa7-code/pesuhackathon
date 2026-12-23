@@ -1,0 +1,19 @@
+=======================================================
+          SMARTCAMPUS SUMMARY REPORT
+=======================================================
+Generated On            : 2026-12-23 13:31:05
+Total Students          : 6
+Average Attendance      : 70.83%
+Class Average (Marks)   : 68.44
+
+Top Performers (Top 3):
+-------------------------------------------------------
+  1. S101 - Aarav Sharma (CSE) | Average: 91.67%
+  2. S102 - Diya Nair (CSE) | Average: 87.00%
+  3. S104 - Ananya Rao (ECE) | Average: 78.33%
+
+Students Below Attendance Threshold (75%):
+-------------------------------------------------------
+  - S103 - Rohan Verma (ECE) | Attendance: 50.00%
+  - S105 - Karthik Gowda (ME) | Attendance: 25.00%
+=======================================================
